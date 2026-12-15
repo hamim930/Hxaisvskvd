@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05070f">
+<title>Hamim Bhai — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{--bg:#05070f;--card:#0d1222;--line:rgba(255,255,255,.09);--txt:#f2f5fb;--mut:#8b97b3;--a:#3b82f6;--a2:#22d3ee;--err:#ff6b7a;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:var(--txt);background:radial-gradient(ellipse 60% 50% at 8% 0%,rgba(59,130,246,.28),transparent 70%),radial-gradient(ellipse 50% 45% at 95% 100%,rgba(34,211,238,.18),transparent 70%),var(--bg)}
+.card{width:100%;max-width:410px;padding:30px 26px 24px;border-radius:26px;background:linear-gradient(160deg,rgba(18,26,48,.96),rgba(10,14,26,.98));border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 40px rgba(59,130,246,.1);animation:in .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{width:60px;height:60px;border-radius:16px;overflow:hidden;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--a2));font:900 22px Orbitron,sans-serif;color:#fff;box-shadow:0 8px 24px rgba(59,130,246,.4)}
+.logo img{width:100%;height:100%;object-fit:cover;display:none}
+.bn{font:900 24px/1.1 Orbitron,Inter,sans-serif;letter-spacing:1px;background:linear-gradient(100deg,#fff,#9cc4ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bs{margin-top:6px;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--a2);text-transform:uppercase}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-bottom:20px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.tab{border:0;background:none;color:var(--mut);padding:11px 4px;border-radius:10px;font:700 13px Inter;cursor:pointer;transition:.2s}
+.tab.on{background:linear-gradient(120deg,var(--a),#2563eb);color:#fff;box-shadow:0 6px 16px rgba(59,130,246,.35)}
+form{display:none}form.on{display:block;animation:in .35s both}
+.f{position:relative;margin-bottom:14px}
+.f i.l{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:14px}
+.f input{width:100%;height:54px;padding:0 44px 0 42px;border-radius:14px;border:1px solid var(--line);background:rgba(5,8,16,.7);color:#fff;font-size:15px;outline:none;transition:.2s}
+.f input:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+.f input::placeholder{color:#6b7794}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:var(--mut);cursor:pointer;font-size:14px}
+.btn{width:100%;height:54px;border:0;border-radius:14px;color:#fff;font:800 14px Inter;letter-spacing:1px;text-transform:uppercase;cursor:pointer;background:linear-gradient(110deg,var(--a),#2563eb 60%,var(--a2));box-shadow:0 10px 26px rgba(59,130,246,.35);transition:.2s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.msg{min-height:18px;margin:2px 0 12px;font-size:12.5px;font-weight:600;text-align:center}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.hint{margin:-4px 0 12px;font-size:11.5px;color:var(--mut);text-align:center}
+.exp{display:flex;flex-direction:column;gap:8px;padding:14px;margin-bottom:16px;border-radius:16px;background:rgba(255,107,122,.1);border:1px solid rgba(255,107,122,.4);font-size:13px}.exp b{color:#ff6b7a}.exp a{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;background:linear-gradient(110deg,#229ED9,#1b7fb8);color:#fff;text-decoration:none;font-weight:800}
+.foot{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">
+    <div class="logo"><span id="mono">HB</span><img id="logo" alt="Hamim Bhai logo"></div>
+    <div><div class="bn">Hamim Bhai</div><div class="bs">Control Panel</div></div>
+  </div>
+
+  <div class="exp" id="exp" style="display:none"><b><i class="fa-solid fa-triangle-exclamation"></i> Access expired</b><span id="exp-msg"></span><a id="exp-tg" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.6 3.2 18.4 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.6 13.6.7 12c-1.1-.3-1.1-1.1.2-1.6L20 3c.9-.3 1.7.2 1.6.2z"/></svg> Join Telegram</a></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-t="login" type="button">Login</button>
+    <button class="tab" data-t="register" type="button">Register</button>
+    <button class="tab" data-t="admin" type="button">Admin</button>
+  </div>
+
+  <form id="f-login" class="on" autocomplete="on">
+    <div class="f"><i class="l fa-regular fa-envelope"></i><input id="l-email" type="email" placeholder="Gmail address" autocomplete="email" required></div>
+    <div class="f"><i class="l fa-solid fa-lock"></i><input id="l-pass" type="password" placeholder="Password" autocomplete="current-password" required><button class="eye" type="button" data-eye="l-pass"><i class="fa-regular fa-eye"></i></button></div>
+    <div class="msg" id="m-login" role="alert"></div>
+    <button class="btn" type="submit"><i class="fa-solid fa-right-to-bracket"></i>&nbsp; Login</button>
+  </form>
+
+  <form id="f-register" autocomplete="on">
+    <div class="f"><i class="l fa-regular fa-user"></i><input id="r-name" type="text" placeholder="Your name" maxlength="40" minlength="2" autocomplete="name" required></div>
+    <div class="f"><i class="l fa-brands fa-google"></i><input id="r-email" type="email" placeholder="yourname@gmail.com" autocomplete="email" required></div>
+    <div class="f"><i class="l fa-solid fa-lock"></i><input id="r-pass" type="password" placeholder="Password (min 6 characters)" autocomplete="new-password" minlength="6" required><button class="eye" type="button" data-eye="r-pass"><i class="fa-regular fa-eye"></i></button></div>
+    <div class="f"><i class="l fa-solid fa-shield-halved"></i><input id="r-pass2" type="password" placeholder="Confirm password" autocomplete="new-password" required></div>
+    <div class="hint">Only Gmail (@gmail.com) is accepted. One Gmail = one account.</div>
+    <div class="msg" id="m-register" role="alert"></div>
+    <button class="btn" type="submit"><i class="fa-solid fa-user-plus"></i>&nbsp; Create account</button>
+  </form>
+
+  <form id="f-admin">
+    <div class="f"><i class="l fa-solid fa-key"></i><input id="a-pass" type="password" placeholder="Admin password" autocomplete="current-password" required><button class="eye" type="button" data-eye="a-pass"><i class="fa-regular fa-eye"></i></button></div>
+    <div class="msg" id="m-admin" role="alert"></div>
+    <button class="btn" type="submit"><i class="fa-solid fa-crown"></i>&nbsp; Admin login</button>
+  </form>
+
+  <div class="foot">HAMIM BHAI SYSTEM</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function tab(t){
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  ["login","register","admin"].forEach(n=>$("f-"+n).classList.toggle("on",n===t));
+  location.hash=t;
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+if(["#register","#admin"].includes(location.hash))tab(location.hash.slice(1));
+document.querySelectorAll(".eye").forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye);i.type=i.type==="password"?"text":"password"});
+
+function showExpired(msg,tg){
+  $("exp").style.display="flex";$("exp-msg").textContent=msg||"Your access has expired.";
+  fetch("/api/site").then(r=>r.json()).then(c=>{$("exp-tg").href=tg||c.telegram_url;$("exp-tg").lastChild.textContent=" "+(c.telegram_text||"Join Telegram");if(!msg)$("exp-msg").textContent=c.expired_message}).catch(()=>{if(tg)$("exp-tg").href=tg});
+}
+if(/expired=1/.test(location.search))showExpired();
+async function post(url,body,msgEl,btn,okFn){
+  msgEl.className="msg";msgEl.textContent="";btn.disabled=true;
+  const label=btn.innerHTML;btn.textContent="Please wait...";
+  try{
+    const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const d=await r.json();
+    if(d.ok){okFn(d);return}
+    if(d.expired){showExpired(d.error,d.telegram_url)}
+    msgEl.className="msg err";msgEl.textContent=d.error||"Something went wrong";
+  }catch(e){msgEl.className="msg err";msgEl.textContent="Connection error. Please try again."}
+  btn.disabled=false;btn.innerHTML=label;
+}
+$("f-login").onsubmit=e=>{e.preventDefault();
+  post("/api/auth/login",{email:$("l-email").value.trim(),password:$("l-pass").value},$("m-login"),e.submitter||e.target.querySelector(".btn"),()=>location.href="/dashboard")};
+$("f-admin").onsubmit=e=>{e.preventDefault();
+  post("/api/admin/login",{password:$("a-pass").value},$("m-admin"),e.target.querySelector(".btn"),()=>location.href="/admin-panel")};
+$("f-register").onsubmit=e=>{e.preventDefault();
+  const m=$("m-register"),btn=e.target.querySelector(".btn"),em=$("r-email").value.trim().toLowerCase();
+  if(!/^[a-z0-9._+-]+@gmail\.com$/.test(em)){m.className="msg err";m.textContent="Please enter a valid Gmail address";return}
+  if($("r-pass").value!==$("r-pass2").value){m.className="msg err";m.textContent="Passwords do not match";return}
+  post("/api/auth/register",{name:$("r-name").value.trim(),email:em,password:$("r-pass").value},m,btn,()=>{
+    $("l-email").value=em;tab("login");
+    const ml=$("m-login");ml.className="msg ok";ml.textContent="Account created! Please login.";
+    e.target.reset();btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-user-plus"></i>&nbsp; Create account';
+  })};
+
+// already logged in? go straight to the panel
+fetch("/api/auth/me").then(r=>r.json()).then(d=>{if(d.ok)location.href=d.is_admin?"/admin-panel":"/dashboard"}).catch(()=>{});
+// optional logo from images.json
+fetch("/images.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{
+  const u=j.logo||j.image||j.url;if(!u)return;const im=$("logo");
+  im.onload=()=>{im.style.display="block";$("mono").style.display="none"};im.src=u;
+}).catch(()=>{});
+</script>
+<script src="/site.js"></script>
+</body>
+</html>

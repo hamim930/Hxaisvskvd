@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hamim Bhai — Site Editor</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{--bg:#05070f;--card:#0d1222;--line:rgba(255,255,255,.1);--mut:#8b97b3;--a:#3b82f6}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
+body{background:var(--bg);color:#f2f5fb;padding:16px 14px 90px;max-width:760px;margin:0 auto}
+h1{font-size:20px;margin:6px 0 4px}p.sub{color:var(--mut);font-size:13px;margin-bottom:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+a.back{color:#9cc4ff;font-size:13px;text-decoration:none;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h2{font-size:14px;margin-bottom:12px;display:flex;gap:8px;align-items:center;color:#9cc4ff}
+label{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10px 0 5px}
+input[type=color]{padding:2px;height:44px;cursor:pointer}input[type=range]{padding:0;height:30px}select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#070b17;color:#fff;font-size:14px}label.sw{display:flex;align-items:center;gap:10px;color:#f2f5fb;font-size:14px;margin:14px 0 4px}label.sw input{width:20px;height:20px;flex:none}
+input,textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:#070b17;color:#fff;font-size:14px;outline:none}
+textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--a)}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row .x{flex:none}
+button{border:0;border-radius:12px;padding:11px 16px;font-weight:800;font-size:13px;color:#fff;background:var(--a);cursor:pointer}
+button.alt{background:#1a2340}button.del{background:#5b1626;padding:11px 13px;flex:none}
+.save{position:fixed;left:0;right:0;bottom:0;padding:12px 14px;background:linear-gradient(0deg,#05070f 70%,transparent);display:flex;justify-content:center}
+.save button{width:100%;max-width:732px;padding:15px;font-size:15px;background:linear-gradient(110deg,#3b82f6,#22d3ee)}
+.msg{font-size:13px;text-align:center;margin-top:8px;min-height:18px;font-weight:700}
+.hint{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.prev{width:64px;height:64px;border-radius:14px;object-fit:cover;background:#111a30;border:1px solid var(--line)}
+</style></head><body>
+<div class="top"><h1><i class="fa-solid fa-wand-magic-sparkles"></i> Site Editor</h1><a class="back" href="/admin-panel">← Admin panel</a></div>
+<p class="sub">Everything here updates online for all users instantly — no files or folders to touch.</p>
+
+<div class="card"><h2><i class="fa-solid fa-signature"></i> Name &amp; Logo</h2>
+  <label>Site name</label><input id="site_name" maxlength="60">
+  <label>Subtitle</label><input id="tagline" maxlength="60">
+  <label>Logo (image link, or upload)</label>
+  <div class="row"><img id="prev" class="prev" alt="" style="display:none;flex:none;width:64px"><input id="logo_url" placeholder="https://..."></div>
+  <div class="row" style="margin-top:8px"><input type="file" id="logo_file" accept="image/*"><button class="alt x" type="button" onclick="clearLogo()">Remove logo</button></div>
+  <div class="hint">Uploaded images are stored inside the settings (keep them under ~400 KB).</div>
+</div>
+
+<div class="card"><h2><i class="fa-solid fa-palette"></i> Design Effects <span style="color:var(--mut);font-weight:600;font-size:12px">(all OFF by default — turn on what you like)</span></h2>
+  <div class="row" style="flex-wrap:wrap;margin-bottom:6px">
+    <button class="alt" type="button" onclick="preset('neon')">Neon Night</button>
+    <button class="alt" type="button" onclick="preset('rain')">Rainy Night</button>
+    <button class="alt" type="button" onclick="preset('snow')">Snow &amp; Stars</button>
+    <button class="alt" type="button" onclick="preset('off')">All Off</button>
+  </div>
+  <label class="sw"><input type="checkbox" id="d_bg_anim"> Moving colors background</label>
+  <div class="row"><div><label>Color 1</label><input type="color" id="d_bg1"></div><div><label>Color 2</label><input type="color" id="d_bg2"></div><div><label>Color 3</label><input type="color" id="d_bg3"></div></div>
+  <label>Color movement time (seconds, lower = faster): <b id="v_bg_speed"></b></label><input type="range" id="d_bg_speed" min="3" max="60">
+  <label class="sw"><input type="checkbox" id="d_rain"> Rain</label>
+  <div class="row"><div><label>Rain color</label><input type="color" id="d_rain_color"></div><div><label>Amount: <b id="v_rain_amount"></b></label><input type="range" id="d_rain_amount" min="10" max="200"></div></div>
+  <label class="sw"><input type="checkbox" id="d_snow"> Snow</label>
+  <label class="sw"><input type="checkbox" id="d_stars"> Twinkling stars</label>
+  <label class="sw"><input type="checkbox" id="d_neon"> Neon glow on titles &amp; buttons</label>
+  <label class="sw"><input type="checkbox" id="d_glow_cards"> Pulsing glow on cards</label>
+  <label class="sw"><input type="checkbox" id="d_rainbow_title"> Color-changing site name</label>
+  <label>Glow color</label><input type="color" id="d_glow_color">
+  <label>Letters</label>
+  <select id="d_text_case"><option value="normal">Normal</option><option value="upper">BIG LETTERS (UPPERCASE)</option><option value="lower">small letters (lowercase)</option></select>
+  <label>Font</label>
+  <select id="d_font"><option value="default">Default</option><option value="orbitron">Orbitron (gaming)</option><option value="poppins">Poppins</option><option value="hind">Hind Siliguri (Bangla friendly)</option><option value="mono">Monospace</option></select>
+  <label>Overall size: <b id="v_scale"></b>%</label><input type="range" id="d_scale" min="70" max="150">
+</div>
+
+<div class="card"><h2><i class="fa-brands fa-telegram"></i> Telegram &amp; Social links</h2>
+  <label>Telegram link (all "Join Telegram" buttons and expired users go here)</label><input id="telegram_url" placeholder="https://t.me/...">
+  <label>Telegram button text</label><input id="telegram_text" maxlength="40">
+  <label>YouTube</label><input id="youtube_url" placeholder="https://youtube.com/@...">
+  <label>Facebook</label><input id="facebook_url" placeholder="https://facebook.com/...">
+  <label>TikTok</label><input id="tiktok_url" placeholder="https://tiktok.com/@...">
+</div>
+
+<div class="card"><h2><i class="fa-solid fa-bullhorn"></i> Announcement &amp; Access</h2>
+  <label>Top banner message (empty = hidden)</label><input id="announcement" maxlength="300">
+  <label>Message shown to expired users</label><input id="expired_message" maxlength="300">
+  <label>Credits charged per squad launch (0 = free for everyone)</label><input id="launch_cost" type="number" min="0">
+  <label>Default access days for new users (0 = no expiry)</label><input id="default_days" type="number" min="0">
+  <div class="hint">You can set or extend each user's expiry from Admin panel → Users (+30d / calendar button). Expired users cannot log in and are sent to Telegram.</div>
+</div>
+
+<div class="card"><h2><i class="fa-solid fa-plus"></i> Extra buttons</h2>
+  <div id="btns"></div>
+  <button class="alt" type="button" onclick="addBtn()"><i class="fa-solid fa-plus"></i> Add button</button>
+  <div class="hint">New buttons appear on every page for all users.</div>
+</div>
+
+<div class="card"><h2><i class="fa-solid fa-code"></i> Advanced (add anything)</h2>
+  <label>Custom CSS (change colors, fonts, layout)</label><textarea id="custom_css" placeholder="body{...}"></textarea>
+  <label>Custom HTML / JavaScript (new sections, widgets, embeds)</label><textarea id="custom_html" placeholder="<div>...</div>"></textarea>
+  <div class="hint">Runs on every page for every user. Only paste code you trust.</div>
+</div>
+
+<div class="save"><div style="width:100%;max-width:732px"><button type="button" id="save" onclick="save()">Save changes</button><div class="msg" id="msg"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const F=["site_name","tagline","logo_url","telegram_url","telegram_text","youtube_url","facebook_url","tiktok_url","announcement","expired_message","default_days","launch_cost","custom_css","custom_html"];
+let buttons=[];
+const DB=["bg_anim","rain","snow","stars","neon","glow_cards","rainbow_title"], DV=["bg1","bg2","bg3","bg_speed","rain_color","rain_amount","glow_color","text_case","font","scale"];
+function readDesign(){const o={};DB.forEach(k=>o[k]=$("d_"+k).checked);DV.forEach(k=>o[k]=$("d_"+k).value);return o}
+function fillDesign(d){d=d||{};DB.forEach(k=>$("d_"+k).checked=!!d[k]);DV.forEach(k=>{if(d[k]!=null)$("d_"+k).value=d[k]});["bg_speed","rain_amount","scale"].forEach(k=>$("v_"+k).textContent=$("d_"+k).value)}
+["bg_speed","rain_amount","scale"].forEach(k=>$("d_"+k).oninput=()=>$("v_"+k).textContent=$("d_"+k).value);
+function preset(n){
+  const off={bg_anim:false,rain:false,snow:false,stars:false,neon:false,glow_cards:false,rainbow_title:false};
+  const base=readDesign();
+  const P={off:{...off},
+    neon:{...off,bg_anim:true,bg1:"#7c3aed",bg2:"#06b6d4",bg3:"#ec4899",neon:true,glow_cards:true,rainbow_title:true,glow_color:"#22d3ee"},
+    rain:{...off,rain:true,rain_color:"#8ab4ff",rain_amount:90,stars:false,glow_cards:true,glow_color:"#3b82f6"},
+    snow:{...off,snow:true,stars:true,glow_color:"#9cc4ff"}};
+  fillDesign({...base,...P[n]});
+}
+function renderBtns(){
+  $("btns").innerHTML="";
+  buttons.forEach((b,i)=>{
+    const r=document.createElement("div");r.className="row";r.style.marginBottom="8px";
+    r.innerHTML='<input placeholder="Label" maxlength="40"><input placeholder="https://..."><button class="del x" type="button"><i class="fa-solid fa-trash"></i></button>';
+    const [l,u,d]=r.children;l.value=b.label||"";u.value=b.url||"";
+    l.oninput=()=>b.label=l.value;u.oninput=()=>b.url=u.value;d.onclick=()=>{buttons.splice(i,1);renderBtns()};
+    $("btns").appendChild(r);
+  });
+}
+function addBtn(){buttons.push({label:"",url:""});renderBtns()}
+function showPrev(){const u=$("logo_url").value;$("prev").style.display=u?"block":"none";if(u)$("prev").src=u}
+function clearLogo(){$("logo_url").value="";showPrev()}
+$("logo_url").oninput=showPrev;
+$("logo_file").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(f.size>450*1024){alert("Image too large (max ~400 KB). Use a link instead.");e.target.value="";return}
+  const r=new FileReader();r.onload=()=>{$("logo_url").value=r.result;showPrev()};r.readAsDataURL(f);
+};
+async function load(){
+  const r=await fetch("/api/admin/site");const d=await r.json();
+  if(!d.ok){location.href="/#admin";return}
+  F.forEach(k=>$(k).value=d[k]==null?"":d[k]);buttons=(d.buttons||[]).map(b=>({...b}));renderBtns();showPrev();fillDesign(d.design);
+}
+async function save(){
+  const body={};F.forEach(k=>body[k]=$(k).value);body.buttons=buttons;body.design=readDesign();
+  $("save").disabled=true;$("msg").style.color="#8b97b3";$("msg").textContent="Saving...";
+  try{
+    const r=await fetch("/api/admin/site",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const d=await r.json();
+    $("msg").style.color=d.ok?"#34d399":"#ff6b7a";$("msg").textContent=d.ok?"Saved! Live for all users now.":(d.error||"Failed");
+    if(d.ok)setTimeout(()=>location.reload(),700);
+  }catch(e){$("msg").style.color="#ff6b7a";$("msg").textContent="Connection error"}
+  $("save").disabled=false;
+}
+load();
+</script>
+<script src="/site.js"></script>
+</body></html>
